@@ -43,6 +43,24 @@ def series_x0(L: dict, abs_max: float) -> float:
     return 4.0 + helv_width("%d" % -int(abs_max), L["tick"]) + 1.5 + TIC_MAJOR
 
 
+def annual_step(years: int, width: float) -> int:
+    """Años entre las líneas y rótulos de una serie anual (plotsupport.c):
+    cada 5 (como GraphMaker), o 10, 20, 25, 50... cuando los rótulos de
+    cuatro cifras no cabrían. years: los años del eje; width: su largo en
+    puntos."""
+    years = max(int(years), 1)
+    for step in (5, 10, 20, 25, 50, 100, 200, 250, 500, 1000):
+        if step * width / years >= 28.0:
+            return step
+    return 1000
+
+
+def first_multiple(year: int, step: int) -> int:
+    """El primer múltiplo de step que es >= year (plotsupport.c)."""
+    r = year % step
+    return year if r == 0 else year + step - r
+
+
 def new_canvas(W: float, H: float, fig=None):
     """Lienzo de W×H puntos, sin motor de maquetación: posiciones fijas."""
     if fig is None:
@@ -111,28 +129,35 @@ def series_panel(fig, L, W, H, x0, x1, y0, y1, ser, z, abs_max, timeout, tsby,
                 tick_pos.append(yr)
                 tick_lbl.append(_rotulo_estacional(yr, f))
     else:
-        # ── ANUAL (f == 1) — el convenio de fug C, no un parche ────────────
+        # ── ANUAL (f == 1) — el convenio de fug C (fugplot.c) ──────────────
         #
-        #   fug.c:332     ornsop  = nrdiff + freq*nadiff
-        #   fug.c:382     timeout = ornsop + ser->outyear        ← sólo anuales
-        #   fug.c:404     ... , ser->begyear - ser->outyear , ...
-        #   gnuplot_graphics.c:493-517  líneas y rótulos cada 20 años con
-        #                 f=1; el rótulo i-ésimo es tsby + 2*i*10
+        #   fug.c       timeout = ornsop + ser->outyear        ← sólo anuales
+        #               tsby    = ser->begyear - ser->outyear
+        #   fugplot.c   series_panel: count = (int)(xmax - xmin) años en el
+        #               eje; step = annual_step(count, ancho); líneas y
+        #               rótulos en los MÚLTIPLOS de step desde tsby
+        #               (first_multiple), y línea sólo pasado el borde.
         #
-        # `outyear` («year before graph», fug.h:58) es un margen izquierdo en
-        # años, propiedad de la serie y sólo de las anuales (BUG-0002). El eje
-        # arranca en el primer rótulo, `begyear - outyear`.
+        # `outyear` («year before graph», fug.h) es un margen izquierdo en
+        # años, propiedad de la serie y sólo de las anuales (BUG-0002): el eje
+        # arranca en `begyear - outyear`. Los rótulos van en años redondos
+        # —cada 5, como GraphMaker, o cada 10, 20, 25... si no caben— y no
+        # cada 20 desde el primer año, que era el convenio de fug 1.12
+        # (gnuplot) y dejó de serlo en fugplot.c (BUG-0010).
         first_yr = int(tsby)
         x_left = min(first_yr, xs[0])
+        count = int(xs[-1] - x_left)
+        # el largo del eje en puntos: el del panel, se haya dado o no
+        ancho = ax.get_position().width * ax.figure.get_size_inches()[0] * 72.0
+        step = annual_step(count, ancho)
         tick_pos, tick_lbl = [], []
-        k = 0
-        while first_yr + 20 * k <= xs[-1]:
-            yr = first_yr + 20 * k
-            if k > 0:                        # C: the first label has no line
+        yr = first_multiple(first_yr, step)
+        while yr <= first_yr + count:
+            if yr > x_left:                  # C: X > xmin
                 ax.axvline(yr, color='k', lw=LW_THIN, zorder=1)
             tick_pos.append(yr)
             tick_lbl.append(str(yr))
-            k += 1
+            yr += step
 
     # Rótulos de año bajo el eje (fd_text en y0 - TIC_X - 2.5 - 0.718·year):
     # como marcas de largo 0 con el texto a TIC_X + 2.5 pt.

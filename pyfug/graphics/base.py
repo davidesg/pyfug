@@ -254,8 +254,8 @@ def _rotulo_estacional(yr: int, freq: int) -> str:
     - Mensual (y cualquier otra estacional): el año entero, como lo aprobó
       Treadway. Si no cabe, `_compacta_si_se_montan` lo pasa a dos dígitos.
 
-    Las anuales no pasan por aquí: año entero cada 20 años, como fug C; en
-    series históricas dos dígitos serían ambiguos.
+    Las anuales no pasan por aquí: año entero en años redondos, como fug C
+    (`fugplot.annual_step`); en series históricas dos dígitos serían ambiguos.
     """
     return f"{int(yr) % 100:02d}" if int(freq) == 4 else str(int(yr))
 

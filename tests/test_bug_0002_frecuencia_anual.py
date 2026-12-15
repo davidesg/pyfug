@@ -48,12 +48,12 @@ def test_el_eje_de_la_anual_tiene_limites_finitos():
 
 # ────────── el convenio de fug C, no un parche ──────────
 #
-#   fug.c:332          ornsop  = nrdiff + freq*nadiff
-#   fug.c:382          timeout = ornsop + ser->outyear        (sólo f == 1)
-#   fug.c:404          ... , ser->begyear - ser->outyear , ...
-#   gnuplot_i.c:1275   plot [-timeout : n-1][-AbsMax : AbsMax]
-#   gnuplot_graphics.c:493-517   líneas y rótulos en -tmornsop + 2*f*i*10,
-#                                o sea CADA 20 AÑOS con f == 1
+#   fug.c          ornsop  = nrdiff + freq*nadiff
+#                  timeout = ornsop + ser->outyear        (sólo f == 1)
+#                  ... , ser->begyear - ser->outyear , ...
+#   fugplot.c      series_panel: el eje va de -timeout a n-1, y con f == 1
+#                  las líneas y rótulos van en los múltiplos de
+#                  annual_step(años, ancho) desde tsby (BUG-0010)
 
 def _eje(ser):
     fig = plot_combined(ser)
@@ -65,18 +65,21 @@ def _eje(ser):
     return et, lim
 
 
-def test_los_rotulos_anuales_van_cada_VEINTE_anos():
-    """C: `2*f*i*10` con f=1. El primer arreglo puso 10, que no es el convenio."""
+def test_los_rotulos_anuales_van_en_anos_redondos():
+    """fugplot.c: múltiplos del paso que quepa (5, 10, 20, 25...), no cada 20
+    años desde el primero, que era el convenio de fug 1.12 (BUG-0010)."""
     et, _ = _eje(_serie(1, nobs=120, begyear=1900))
     assert et == ['1900', '1920', '1940', '1960', '1980', '2000'], et
+    et, _ = _eje(_serie(1, nobs=258, begyear=1766))
+    assert et == [str(a) for a in range(1780, 2021, 20)], et
+    et, _ = _eje(_serie(1, nobs=40, begyear=1987))
+    assert et == ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2025'], et
 
 
-def test_el_primer_rotulo_es_begyear_y_no_un_multiplo_redondeado():
-    """C rotula desde `tsby` (i = 0), no desde el múltiplo del paso que quede
-    por debajo. Redondear hacia abajo es lo que pone un año ANTERIOR al primer
-    dato en el eje."""
-    et, lim = _eje(_serie(1, nobs=40, begyear=1987))
-    assert et[0] == '1987', et
+def test_el_eje_empieza_en_el_primer_dato_y_no_en_un_ano_redondo():
+    """Lo que se redondea es el rótulo, no el eje: el primer dato sigue en el
+    borde izquierdo."""
+    _, lim = _eje(_serie(1, nobs=40, begyear=1987))
     assert lim[0] == pytest.approx(1987.0), lim
 
 
@@ -97,6 +100,10 @@ def test_outyear_es_el_margen_izquierdo_y_corre_los_rotulos():
     et0, lim0 = _eje(_serie(1, nobs=40, begyear=1980))
     assert et0[0] == '1980'
     assert lim0[0] == pytest.approx(1980.0)
+    # con un margen que no cae en año redondo, el rótulo espera al siguiente
+    s.outyear = 3
+    et, lim = _eje(s)
+    assert et[0] == '1980' and lim[0] == pytest.approx(1977.0), (et, lim)
 
 
 def test_las_mensuales_y_trimestrales_no_se_tocan():
