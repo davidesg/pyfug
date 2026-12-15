@@ -40,6 +40,7 @@ from pyfug.graphics import (
     plot_mean_deviation,
     plot_forecast,
     plot_ccf,
+    plot_model_page,
     diffgraph,
 )
 from pyfug.ascii import generate_ascii_output
@@ -50,6 +51,6 @@ __all__ = [
     "boxcox", "regular_diff", "seasonal_diff", "apply_diffops",
     "acf", "pacf", "ljung_box", "ccf", "descriptive_stats", "chi_test",
     "plot_series", "plot_acf_pacf", "plot_combined",
-    "plot_histogram", "plot_mean_deviation", "plot_forecast", "plot_ccf",
+    "plot_histogram", "plot_mean_deviation", "plot_forecast", "plot_ccf", "plot_model_page",
     "diffgraph", "generate_ascii_output",
 ]
