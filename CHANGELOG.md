@@ -4,6 +4,26 @@ Gráficos Jenkins-Treadway para el análisis de series temporales: el puerto a
 Python de fug (C, Treadway y Guerrero). Registro de defectos en `bugs/`.
 Etiquetas de publicación: `v*`.
 
+## Sin publicar
+
+**The page of an estimated model: `pyfug.graphics.eqpage`.** Port of fug C's
+`lib/equation/eqdraw.c`: the page fue C writes for a model, with the graph of
+the residuals and their acf and pacf, the equation typeset as pdflatex
+typesets fue's LaTeX file (TeX's spacing between atoms, the standard errors
+under the values, the lines broken after a sign) and the table of the
+residuals at three standard deviations or more.
+
+- `layout_page` and `layout_equation`: what to draw and where, measured with
+  the widths of the standard PDF fonts as the C program measures. The list is
+  the one fue C writes in its PDF, to the hundredth of a point, in the 93 runs
+  of its battery (eleven are in `tests/data/eqpage`).
+- `plot_model_page(eq, residuals, ...)`: the page as a matplotlib figure, for
+  PDF, PNG or SVG. Each text is drawn as its outline, fitted to the width it
+  was measured with: the page keeps its proportions with whatever fonts the
+  machine has.
+- The equation is the one `fue.equation.build` gives (fue-python); pyfug does
+  not depend on fue: any object with its fields does.
+
 ## 2.1.0 — 2026-11-18
 
 **The two-sided CCF, the suite's one: `pyfug.statistics.ccf` and
