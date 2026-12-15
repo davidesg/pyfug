@@ -24,6 +24,12 @@ residuals at three standard deviations or more.
 - The equation is the one `fue.equation.build` gives (fue-python); pyfug does
   not depend on fue: any object with its fields does.
 
+**The axis of an annual series is labelled as fug C labels it (BUG-0010).**
+Lines and labels at round years (every 5, or 10, 20, 25... when the labels
+would not fit), with `annual_step` and `first_multiple` of `plotsupport.c`,
+instead of every 20 years from the first one, which was the convention of fug
+1.12. The axis itself does not change.
+
 ## 2.1.0 — 2026-11-18
 
 **The two-sided CCF, the suite's one: `pyfug.statistics.ccf` and

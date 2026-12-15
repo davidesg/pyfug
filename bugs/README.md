@@ -17,4 +17,5 @@ New report: `art-bug new` (or copy `TEMPLATE.md`).  Validate: `art-bug check`.  
 | [BUG-0007](BUG-0007-plot-combined-no-reproduce-la-geometr-a-de-fug-c.md) | fixed | medium | graphics | plot_combined no reproduce la geometría de fug C — la serie ocupa el 75 % del alto (51 % en C), la acf/pacf es mayor y desigual y las fuentes son el doble | 2.0.2 |
 | [BUG-0008](BUG-0008-porcentaje-en-un-nivel-e-histograma-en-densidad.md) | fixed | low | graphics | La línea de estadísticos va siempre en % y el histograma rotula «%» lo que es 100·densidad — el convenio de fug C, sin forma de apagarlo para un nivel o una densidad | 2.0.2 |
 | [BUG-0009](BUG-0009-sin-pantalla-importar-pyfug-cambia-el-backend-global.md) | fixed | low | graphics | Sin pantalla, importar pyfug.graphics cambia el backend GLOBAL de matplotlib — `graphics/engine.py` llama a `matplotlib.use("Agg")` al cargarse | 2.0.3 |
+| [BUG-0010](BUG-0010-los-rotulos-del-eje-anual-no-son-los-de-fug-c.md) | fixed | low | graphics | Los rótulos del eje de una serie anual van cada 20 años desde el primero, y fug C los pone en años redondos | sin publicar (tras 2.1.0) |
 
