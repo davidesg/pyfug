@@ -4,7 +4,7 @@ Gráficos Jenkins-Treadway para el análisis de series temporales: el puerto a
 Python de fug (C, Treadway y Guerrero). Registro de defectos en `bugs/`.
 Etiquetas de publicación: `v*`.
 
-## 2.1.1 — unreleased
+## 2.1.1 — 2026-12-17
 
 **The page of an estimated model: `pyfug.graphics.eqpage`.** Port of fug C's
 `lib/equation/eqdraw.c`: the page fue C writes for a model, with the graph of
