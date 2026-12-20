@@ -4,6 +4,13 @@ Gráficos Jenkins-Treadway para el análisis de series temporales: el puerto a
 Python de fug (C, Treadway y Guerrero). Registro de defectos en `bugs/`.
 Etiquetas de publicación: `v*`.
 
+## Unreleased
+
+**`--format` is honoured (BUG-0011).** The command took `--format png` (or
+svg, eps) and always wrote PDF. `diffgraph` takes `fmt=` (pdf by default, as
+fug C). Found by the use test of atsw (art-python
+docs/ESTUDIO-prueba-de-uso.md, finding 7).
+
 ## 2.1.1 — 2026-12-17
 
 **The page of an estimated model: `pyfug.graphics.eqpage`.** Port of fug C's

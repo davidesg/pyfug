@@ -53,7 +53,8 @@ def diffgraph(ser: Tseries,
               case_ascii: bool = True,
               output_dir: str = ".",
               save: bool = True,
-              return_figs: bool = False) -> dict:
+              return_figs: bool = False,
+              fmt: str = "pdf") -> dict:
     """Produce Jenkins-Treadway graphics for a time series.
 
     This is the main entry point, replicating FUG's DiffGraph function.
@@ -104,6 +105,9 @@ def diffgraph(ser: Tseries,
         If True, save figures to files.
     return_figs : bool
         If True, return matplotlib Figures in the result dict.
+    fmt : str
+        Format of the saved figures: pdf (fug's), png, svg or eps (BUG-0011:
+        the command line took --format and the figures were always PDF).
 
     Returns
     -------
@@ -111,6 +115,8 @@ def diffgraph(ser: Tseries,
         Keys: 'transformed' (Tseries), 'figures' (list of Figure, if return_figs),
         'files' (list of saved filenames).
     """
+    if fmt not in ("pdf", "png", "svg", "eps"):
+        raise ValueError(f"{fmt!r}: the format is pdf, png, svg or eps")
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -202,7 +208,7 @@ def diffgraph(ser: Tseries,
         fig = plot_series(plot_ser, tsnobs=tsnobs, timeout=timeout,
                          tsby=tsby, d=nrdiff, ds=nadiff, title=title)
         if save:
-            path = output_dir / f"{fname}_series.pdf"
+            path = output_dir / f"{fname}_series.{fmt}"
             fig.savefig(path, dpi=150, bbox_inches="tight")
             files.append(str(path))
         figures.append(fig)
@@ -212,7 +218,7 @@ def diffgraph(ser: Tseries,
         fig = plot_acf_pacf(res_ser, npar=nparma, nlags=lags,
                            cbands=cbands, title=title)
         if save:
-            path = output_dir / f"acf_{fname}.pdf"
+            path = output_dir / f"acf_{fname}.{fmt}"
             fig.savefig(path, dpi=150, bbox_inches="tight")
             files.append(str(path))
         figures.append(fig)
@@ -224,7 +230,7 @@ def diffgraph(ser: Tseries,
                            d=nrdiff, ds=nadiff, nlags=lags,
                            cbands=cbands, title=title)
         if save:
-            path = output_dir / f"{fname}.pdf"
+            path = output_dir / f"{fname}.{fmt}"
             fig.savefig(path, dpi=150, bbox_inches="tight")
             files.append(str(path))
         figures.append(fig)
@@ -233,7 +239,7 @@ def diffgraph(ser: Tseries,
     if case_d:
         fig = plot_histogram(res_ser, d=nrdiff, ds=nadiff, title=title)
         if save:
-            path = output_dir / f"hist_{fname}.pdf"
+            path = output_dir / f"hist_{fname}.{fmt}"
             fig.savefig(path, dpi=150, bbox_inches="tight")
             files.append(str(path))
         figures.append(fig)
@@ -245,7 +251,7 @@ def diffgraph(ser: Tseries,
             nog = 12 if ser.freq == 12 else 8
         fig = plot_mean_deviation(res_ser, nog=nog, title=title)
         if save:
-            path = output_dir / f"m_dt_{fname}.pdf"
+            path = output_dir / f"m_dt_{fname}.{fmt}"
             fig.savefig(path, dpi=150, bbox_inches="tight")
             files.append(str(path))
         figures.append(fig)
