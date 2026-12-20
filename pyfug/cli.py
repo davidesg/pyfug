@@ -188,6 +188,7 @@ def main():
             case_e=case_e,
             case_h=case_h,
             output_dir=output_dir,
+            fmt=args.format,
         )
         print(f"Generated {len(result['files'])} file(s):")
         for f in result["files"]:
@@ -212,6 +213,7 @@ def main():
             case_e=case_e,
             case_h=case_h,
             output_dir=output_dir,
+            fmt=args.format,
         )
         total_files = sum(len(r["files"]) for r in results)
         print(f"Generated {total_files} file(s) across {len(results)} combinations:")

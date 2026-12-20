@@ -4,7 +4,7 @@ In-repo bug tracker for **pyfug — los gráficos de la escuela Jenkins-Treadway
 
 New report: `art-bug new` (or copy `TEMPLATE.md`).  Validate: `art-bug check`.  A fix commit references the id, e.g. `fix(pipeline): BUG-0001 …`.
 
-**9 report(s), 0 open.**
+**11 report(s), 0 open.**
 
 | id | status | sev | component | title | fixed in |
 |----|--------|-----|-----------|-------|----------|
@@ -18,4 +18,5 @@ New report: `art-bug new` (or copy `TEMPLATE.md`).  Validate: `art-bug check`.  
 | [BUG-0008](BUG-0008-porcentaje-en-un-nivel-e-histograma-en-densidad.md) | fixed | low | graphics | La línea de estadísticos va siempre en % y el histograma rotula «%» lo que es 100·densidad — el convenio de fug C, sin forma de apagarlo para un nivel o una densidad | 2.0.2 |
 | [BUG-0009](BUG-0009-sin-pantalla-importar-pyfug-cambia-el-backend-global.md) | fixed | low | graphics | Sin pantalla, importar pyfug.graphics cambia el backend GLOBAL de matplotlib — `graphics/engine.py` llama a `matplotlib.use("Agg")` al cargarse | 2.0.3 |
 | [BUG-0010](BUG-0010-los-rotulos-del-eje-anual-no-son-los-de-fug-c.md) | fixed | low | graphics | Los rótulos del eje de una serie anual van cada 20 años desde el primero, y fug C los pone en años redondos | sin publicar (tras 2.1.0) |
+| [BUG-0011](BUG-0011-la-orden-acepta-format-y-escribe-siempre-pdf.md) | fixed | low | cli | La orden `pyfug` acepta `--format png` (o svg, eps) y escribe siempre PDF | sin publicar (tras 2.1.1) |
 
